@@ -1,0 +1,81 @@
+{
+  "mode": "full",
+  "seed": 1,
+  "model": "gemini-3.5-flash-lite",
+  "iterations": 20,
+  "test_run": false,
+  "gpu": "Tesla T4",
+  "platform": "kaggle",
+  "date": "2026-12-01 09:41",
+  "wall_s": 150.3,
+  "aborted": null,
+  "openevolve_exit_code": 0,
+  "llm_calls": 20,
+  "llm_failed_iterations": 0,
+  "n_candidates": 20,
+  "n_correct": 20,
+  "candidate_stages": {
+    "ok": 20
+  },
+  "seed_score": 0.48469055737067307,
+  "best_score": 2.402846385031115,
+  "best_candidate": 20,
+  "improved_over_seed": true,
+  "best_result": {
+    "combined_score": 2.402846385031115,
+    "correct": true,
+    "stage": "ok",
+    "error": "",
+    "speedup_per_workload": {
+      "8": 2.697327045636856,
+      "16": 2.39186179792629,
+      "32": 2.1503459323345817
+    },
+    "latency_us": {
+      "8": 101.75999999046326,
+      "16": 150.9919986128807,
+      "32": 289.0399992465973
+    },
+    "baseline_us": {
+      "8": 274.4800001382828,
+      "16": 361.1519932746887,
+      "32": 621.535986661911
+    },
+    "pct_peak": {
+      "8": 25.912932392365622,
+      "16": 34.9275461511118,
+      "32": 36.49162755152536
+    },
+    "wall_s": 0.88,
+    "wall_s_total": 2.75
+  },
+  "prompt_tokens": 224961,
+  "completion_tokens": 17854,
+  "tokens_source": "measured (Gemini API usage field, OpenEvolve run total)",
+  "progress_best_score": [
+    0.4847,
+    0.8243,
+    1.0827,
+    1.0827,
+    1.0827,
+    1.0827,
+    2.1844,
+    2.1844,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.3033,
+    2.4028
+  ],
+  "iteration_errors": [],
+  "kernel_path": "kernels/ai/full_seed1.py",
+  "candidates_log": "results/tesla_t4/agent/full_seed1_candidates.jsonl"
+}

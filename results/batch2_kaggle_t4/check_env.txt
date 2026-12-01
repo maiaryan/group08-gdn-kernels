@@ -1,0 +1,113 @@
+# Cell 4 (Batch 1 checks): python tests/test_math_cpu.py && python scripts/check_env.py
+# Platform: Kaggle, GPU T4 x2 (scripts use GPU 0). Run on 2026-12-01 (nvidia-smi clock: Tue Dec 1 08:18 2026).
+# Code: commit 1dfec50. Output below is copied verbatim from the notebook.
+# ---------------------------------------------------------------------------------------------
+[batched vs reference] B=3 (contest)                  PASS
+[row formula vs ref ] B=3 (contest)                  PASS
+[batched vs reference] B=1 (edge)                     PASS
+[row formula vs ref ] B=1 (edge)                     PASS
+[batched vs reference] B=3 (edge)                     PASS
+[row formula vs ref ] B=3 (edge)                     PASS
+[batched vs reference] B=7 (edge)                     PASS
+[batched vs reference] B=8/zero_state (edge)          PASS
+[row formula vs ref ] B=8/zero_state (edge)          PASS
+[batched vs reference] B=8/big_state (edge)           PASS
+[row formula vs ref ] B=8/big_state (edge)           PASS
+[batched vs reference] B=8/gate_closed (edge)         PASS
+[row formula vs ref ] B=8/gate_closed (edge)         PASS
+[batched vs reference] B=8/gate_open (edge)           PASS
+[row formula vs ref ] B=8/gate_open (edge)           PASS
+[float->bf16 bits   ] PASS
+All CPU math checks passed.
+== 1. GPU ==
+{
+  "gpu": "Tesla T4",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "cuda_runtime_torch": "13.0",
+  "compute_capability": "7.5",
+  "sm_count": 40,
+  "memory_gb": 15.6,
+  "l2_cache_mb": 4.0,
+  "peak_bandwidth_gbs": 320.0,
+  "peak_bandwidth_source": "spec sheet (T4)",
+  "cupy": "14.0.1",
+  "triton": "3.6.0",
+  "fla": "0.6.0",
+  "flashinfer": "not installed",
+  "openevolve": "not installed"
+}
+
+== 2. Workloads ==
+  B=1 (contest)                uuid=22d5cef5-4f3
+  B=1 (contest)                uuid=3daa0974-293
+  B=1 (contest)                uuid=49a125e5-edf
+  B=1 (contest)                uuid=4c7df22f-70e
+  B=1 (contest)                uuid=5716e24a-3f5
+  B=1 (contest)                uuid=798635cf-d42
+  B=1 (contest)                uuid=901e5104-dcc
+  B=1 (contest)                uuid=a5714b69-525
+  B=1 (contest)                uuid=aed4bdd4-313
+  B=1 (contest)                uuid=d0e91dea-aa1
+  B=4 (contest)                uuid=26f760ab-c28
+  B=4 (contest)                uuid=494844dc-80e
+  B=4 (contest)                uuid=6d929bff-d05
+  B=4 (contest)                uuid=9a92acbc-610
+  B=4 (contest)                uuid=9f238670-9a5
+  B=4 (contest)                uuid=deecf42e-dfa
+  B=4 (contest)                uuid=ec9d2340-6d1
+  B=4 (contest)                uuid=fa90b213-3ad
+  B=8 (tune)                   uuid=25d1f606-3e9
+  B=8 (contest)                uuid=2640f1e3-4b0
+  B=8 (contest)                uuid=61dfd334-971
+  B=8 (contest)                uuid=7464a1d6-b0d
+  B=8 (contest)                uuid=abec5d32-240
+  B=8 (contest)                uuid=ca62112d-68e
+  B=8 (contest)                uuid=fe2e6584-17d
+  B=16 (tune)                  uuid=63d4cb66-d6f
+  B=16 (contest)               uuid=76eec66d-0ad
+  B=16 (contest)               uuid=ac83f1e4-982
+  B=16 (contest)               uuid=d0acf04a-591
+  B=16 (contest)               uuid=d1508f6d-81b
+  B=16 (contest)               uuid=ef6bb01d-129
+  B=16 (contest)               uuid=f0507025-1db
+  B=32 (tune)                  uuid=0915952b-588
+  B=32 (contest)               uuid=388f79b1-13e
+  B=32 (contest)               uuid=40940a4c-134
+  B=32 (contest)               uuid=773a4157-01f
+  B=32 (contest)               uuid=80288532-696
+  B=32 (contest)               uuid=a8c8beff-e41
+  B=32 (contest)               uuid=d38dde79-79f
+  B=48 (contest)               uuid=34403e5b-855
+  B=48 (contest)               uuid=3803367a-f14
+  B=48 (contest)               uuid=45e7697a-bae
+  B=48 (contest)               uuid=4c38f0e4-aab
+  B=48 (contest)               uuid=53385c7f-393
+  B=48 (contest)               uuid=b91cc4aa-048
+  B=48 (contest)               uuid=be91d78c-111
+  B=64 (contest)               uuid=42963acb-f2f
+  B=64 (contest)               uuid=58571e49-29e
+  B=64 (contest)               uuid=8d0c5789-550
+  B=64 (contest)               uuid=9eef9bc7-597
+  B=64 (contest)               uuid=b1931bc6-b8b
+  B=64 (contest)               uuid=eaf0a285-447
+  B=64 (contest)               uuid=ef2cf980-697
+  B=64 (contest)               uuid=f4fd2171-c86
+  B=3 (extra)                  uuid=extra-B3
+  B=33 (extra)                 uuid=extra-B33
+  B=100 (extra)                uuid=extra-B100
+  B=768 (extra)                uuid=extra-B768
+  58 workloads; tuning set = [8, 16, 32]
+
+== 3. CuPy compile + launch ==
+  copy kernel on B=4 (contest): PASS
+
+== 4. PyTorch batched version vs contest reference ==
+  B=4 (contest): PASS  max_abs_err=1.04e-07
+
+== 5. Timing (cold L2) ==
+  PyTorch batched  median     181.5 us  IQR     8.2  n=90     23.2 GB/s =   7.3% of peak
+  copy kernel      median      24.0 us  IQR     1.0  n=90    176.1 GB/s =  55.0% of peak
+
+All Batch-1 checks done.

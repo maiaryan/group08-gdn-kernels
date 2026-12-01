@@ -1,0 +1,16 @@
+# Cell 6: python scripts/test_correctness.py --quick   (no timing; atol = rtol = 1e-2 on both outputs)
+# Platform: Kaggle, GPU T4 x2 (scripts use GPU 0), torch 2.11.0+cu130, cupy 14.0.1, triton 3.6.0, fla-core 0.6.0.
+# Run on 2026-12-01. Code: commit 1dfec50. Per-row results: correctness.csv in this folder.
+# Output below is copied verbatim from the notebook.
+# ---------------------------------------------------------------------------------------------
+UNAVAILABLE flashinfer: could not import FlashInfer wrapper (ModuleNotFoundError: No module named 'flashinfer'); FlashInfer's GDN decode requires SM90 (Hopper), this GPU is SM75
+  checked 16/16 workloads
+
+method                       passed
+torch_batched                16/16
+fla_triton                   16/16
+human_v0_naive               16/16
+human_v1_warp                16/16
+human_v2_tuned               16/16
+
+Wrote /kaggle/working/group08-gdn-kernels/results/tesla_t4/correctness.csv

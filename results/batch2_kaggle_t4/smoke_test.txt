@@ -1,0 +1,33 @@
+# Cell 5: python scripts/smoke_test.py   (timing: 2 trials x 20 calls, cold L2; torch_reference 1 x 3)
+# Platform: Kaggle, GPU T4 x2 (scripts use GPU 0), torch 2.11.0+cu130, cupy 14.0.1, triton 3.6.0, fla-core 0.6.0.
+# Run on 2026-12-01. Code: commit 1dfec50. human_v2_tuned uses its hand-picked DEFAULT_CONFIG (WARPS=4, ROWS=4,
+# STREAMING=1), before any autotuning. Sanity check only: final latencies come from scripts/run_all.py (Batch 4).
+# Output below is copied verbatim from the notebook.
+# ---------------------------------------------------------------------------------------------
+method                 workload               status       max_err  median_us  %peak
+------------------------------------------------------------------------------------
+torch_reference        B=1 (contest)          ok           0.0e+00     1507.5    0.2
+torch_batched          B=1 (contest)          ok           6.0e-08      129.0    2.6
+fla_triton             B=1 (contest)          ok           1.8e-07       13.2   25.0
+copy_bound             B=1 (contest)          ok                         10.8   30.5
+human_v0_naive         B=1 (contest)          ok           8.9e-08      105.6    3.1
+human_v1_warp          B=1 (contest)          ok           6.0e-08       11.1   29.8
+human_v2_tuned         B=1 (contest)          ok           6.0e-08       10.4   31.7
+torch_reference        B=16 (tune)            ok           0.0e+00    35561.5    0.1
+torch_batched          B=16 (tune)            ok           1.9e-07      337.9   15.6
+fla_triton             B=16 (tune)            ok           3.6e-07       77.5   68.1
+copy_bound             B=16 (tune)            ok                         75.8   69.6
+human_v0_naive         B=16 (tune)            ok           2.4e-07      743.6    7.1
+human_v1_warp          B=16 (tune)            ok           1.7e-07       73.8   71.5
+human_v2_tuned         B=16 (tune)            ok           1.2e-07       79.9   66.0
+torch_reference        B=64 (contest)         ok           0.0e+00   147722.6    0.1
+torch_batched          B=64 (contest)         ok           3.1e-05     1190.3   17.7
+fla_triton             B=64 (contest)         ok           9.5e-06      297.0   71.0
+copy_bound             B=64 (contest)         ok                        292.4   72.1
+human_v0_naive         B=64 (contest)         ok           3.1e-05     9362.4    2.3
+human_v1_warp          B=64 (contest)         ok           5.7e-06      282.5   74.7
+human_v2_tuned         B=64 (contest)         ok           9.5e-06      300.9   70.1
+
+UNAVAILABLE flashinfer: could not import FlashInfer wrapper (ModuleNotFoundError: No module named 'flashinfer'); FlashInfer's GDN decode requires SM90 (Hopper), this GPU is SM75
+
+Smoke test done.  All our methods passed.

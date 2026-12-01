@@ -1,5 +1,10 @@
-# Colab already has torch, numpy and safetensors. CuPy is usually preinstalled too;
-# if `import cupy` fails, this line installs the CUDA 12 build.
-cupy-cuda12x
+# Colab already has torch, numpy, safetensors and CuPy (cupy-cuda13x), so we install nothing
+# that would clash with them. On a machine WITHOUT CuPy (e.g. Kaggle), install the build that
+# matches its CUDA version, e.g.:  pip install cupy-cuda12x
 numpy
 safetensors
+pandas
+matplotlib
+# Baselines (optional; failures are recorded as results):
+fla-core==0.6.0          # flash-linear-attention's Triton kernels
+# flashinfer-python      # only runs GDN decode on Hopper (SM90+); install it to record the attempt

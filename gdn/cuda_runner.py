@@ -30,11 +30,13 @@ import hashlib
 import importlib.util
 import inspect
 import os
+import warnings
 
 import numpy as np
 import torch
 
 KERNEL_NAME = "gdn_decode"
+warnings.filterwarnings("ignore", message=".*ExternalStream is deprecated.*")
 
 
 def load_module(path: str):

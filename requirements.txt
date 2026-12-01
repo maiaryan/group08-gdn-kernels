@@ -8,3 +8,5 @@ matplotlib
 # Baselines (optional; failures are recorded as results):
 fla-core==0.6.0          # flash-linear-attention's Triton kernels
 # flashinfer-python      # only runs GDN decode on Hopper (SM90+); install it to record the attempt
+# AI agent (pinned: agent/ was checked against this version's CLI, config and evaluator interface):
+openevolve==0.4.1

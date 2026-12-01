@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Group 8: OpenEvolve working folders (checkpoints, logs). Run summaries and candidate logs go to results/ and ARE committed.
+agent_runs/

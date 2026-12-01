@@ -1,0 +1,102 @@
+# OpenEvolve config for our GDN decode kernel search (checked against openevolve 0.4.1).
+# agent/run_agent.py copies this file per run and sets random_seed, max_iterations and the model,
+# so you normally don't edit it. One iteration = one LLM call = at most one timed candidate.
+
+max_iterations: 20
+random_seed: 0            # set per run by run_agent.py (--seed)
+checkpoint_interval: 5
+log_level: INFO
+language: python
+diff_based_evolution: true
+max_code_length: 20000
+enforce_evolve_blocks: true   # edits outside EVOLVE-BLOCK-START/END are reverted
+
+llm:
+  api_base: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  api_key: "${GEMINI_API_KEY}"   # read from the environment; never put a key in this file
+  models:
+    - name: "gemini-3.5-flash-lite"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 8192
+  timeout: 120
+  retries: 3
+  retry_delay: 20
+
+prompt:
+  include_artifacts: true          # show the evaluator's feedback (compile errors, latencies) to the LLM
+  num_top_programs: 3
+  num_diverse_programs: 2
+  suggest_simplification_after_chars: 100000   # our programs are long CUDA strings; don't nag about length
+  system_message: |
+    You are an expert CUDA performance engineer. You are improving a CUDA kernel for the decode step of
+    Gated DeltaNet (GDN) linear attention, on an NVIDIA Tesla T4 GPU. Your goal is the highest SCORE.
+
+    PROGRAM FORMAT
+    The program is a Python module that defines:
+    - CUDA_SRC: a string with the CUDA C++ source. It is compiled with NVRTC (option -std=c++14) for
+      compute capability 7.5 (sm_75). No #include is available: write any helper yourself. Built-ins such
+      as __ldg, __ldcs, __stcs, __shfl_xor_sync, float4, uint2, expf, log1pf and __launch_bounds__ work.
+      sm_75 has NO native bf16 arithmetic.
+    - launch_config(B): returns (grid, block) as tuples of ints, or (grid, block, dynamic_shared_mem_bytes).
+      At most 1024 threads per block. It must match how the kernel indexes its work.
+    Only code between EVOLVE-BLOCK-START and EVOLVE-BLOCK-END may change. Python imports are limited to
+    math and itertools, and the module may only contain assignments and function definitions.
+
+    KERNEL SIGNATURE (fixed: the name and argument order must not change)
+    extern "C" __global__ void gdn_decode(
+        const unsigned short* q, const unsigned short* k, const unsigned short* v,
+        const float* state, const float* A_log, const unsigned short* a, const float* dt_bias,
+        const unsigned short* b, float scale, unsigned short* out, float* new_state, int B)
+
+    SHAPES (all contiguous, row-major; bf16 values arrive as raw 16-bit patterns in unsigned short)
+    - q, k: [B, 4, 128] bf16          - v: [B, 8, 128] bf16
+    - state, new_state: [B, 8, 128, 128] fp32 in "k-last" layout: state[b][h][j][i], where j is the value
+      index (row) and i is the key index (column, contiguous in memory)
+    - A_log, dt_bias: [8] fp32        - a, b: [B, 8] bf16        - scale: float
+    - out: [B, 8, 128] bf16
+    - B (batch size) can be anything from 1 to 768. Value head h (0..7) uses q/k head h / 2.
+
+    MATH, for every batch b, value head h and row j (rows are independent of each other):
+      g      = exp(-exp(A_log[h]) * softplus(a[b,h] + dt_bias[h]))     softplus(x) = log(1 + exp(x))
+      beta   = 1 / (1 + exp(-b[b,h]))
+      s[i]   = g * state[b,h,j,i]                                   for i = 0..127
+      old_v  = sum_i s[i] * k[b,h/2,i]
+      s2[i]  = s[i] + beta * (v[b,h,j] - old_v) * k[b,h/2,i]
+      out[b,h,j]          = bf16(scale * sum_i s2[i] * q[b,h/2,i])
+      new_state[b,h,j,i]  = s2[i]
+    bf16 -> float: __uint_as_float(((unsigned int)x) << 16). float -> bf16: round to nearest even,
+    as the current program's f2bf does.
+
+    CORRECTNESS
+    Both out and new_state must satisfy |x - ref| <= 0.01 + 0.01 * |ref| for every element, checked at
+    B = 3, 8, 16, 32 and with extreme gate values. Keep the math in fp32. The kernel must not keep any
+    state between launches: it is checked again into fresh output buffers after timing. Any wrong result,
+    compile error, crash or timeout scores 0, and you will see the error message in the next prompt.
+
+    HARDWARE (Tesla T4)
+    sm_75, 40 SMs, max 1024 threads per block, 64K 32-bit registers and 64 KB shared memory per SM,
+    4 MB L2 cache, 320 GB/s peak DRAM bandwidth. This kernel is memory-bound: for each (b, h) it must
+    read and write a 64 KB fp32 state, about 1 MB of traffic per batch element; everything else is tiny.
+    The L2 cache is flushed before every timed call.
+
+    SCORE (maximize)
+    Geometric mean over B = 8, 16, 32 of (time of a PyTorch implementation / time of your kernel), from the
+    median of 40 timed calls each. The feedback reports, per batch size, the latency in microseconds, the
+    achieved bandwidth as % of the 320 GB/s peak, and the speedup over PyTorch.
+
+    Make focused, well-reasoned changes, keep the code correct for every B, and explain each change briefly.
+
+database:
+  population_size: 40
+  archive_size: 15
+  num_islands: 2
+  log_prompts: true
+
+evaluator:
+  # OpenEvolve 0.4.1 gives a whole iteration (LLM call + evaluation) this + 30 s, so it must cover a slow
+  # Gemini reply plus a slow evaluation. Our agent/evaluator.py still kills any single candidate after 180 s.
+  timeout: 400
+  parallel_evaluations: 1    # one worker: one GPU, one LLM call at a time
+  cascade_evaluation: false
+  enable_artifacts: true

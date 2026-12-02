@@ -224,3 +224,6 @@ __marimo__/
 
 # Group 8: OpenEvolve working folders (checkpoints, logs). Run summaries and candidate logs go to results/ and ARE committed.
 agent_runs/
+# Quick pipeline checks (run_all.py --quick) are not results; dataset tensors are downloaded, never committed.
+results/*_quick/
+*.safetensors

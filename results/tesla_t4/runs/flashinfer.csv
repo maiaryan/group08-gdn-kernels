@@ -1,0 +1,2 @@
+method,group,status,error,cfg,platform
+flashinfer,,unavailable,"could not import FlashInfer wrapper (ModuleNotFoundError: No module named 'flashinfer'); FlashInfer's GDN decode requires SM90 (Hopper), this GPU is SM75",,kaggle

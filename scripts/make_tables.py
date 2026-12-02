@@ -47,11 +47,14 @@ def load(out_dir: str) -> dict:
         r["batch_size"] = int(r["batch_size"]) if r.get("batch_size") else None
         for k in ("median_us", "p25_us", "p75_us", "pct_peak", "gbs", "n"):
             r[k] = _f(r.get(k))
+    # Group of methods that could not even be built (their row has no group), e.g. FlashInfer on a T4
+    known = {"torch_reference": "default", "torch_batched": "default", "fla_triton": "library",
+             "flashinfer": "library", "copy_bound": "bound"}
     methods, group, status_note = [], {}, {}
     for r in rows:
         if r["method"] not in group:
             methods.append(r["method"])
-            group[r["method"]] = r.get("group", "")
+            group[r["method"]] = r.get("group") or known.get(r["method"], "")
         if r["status"] in ("unavailable", "error") and not r.get("workload"):
             status_note[r["method"]] = f"{r['status']}: {r.get('error', '')}"
     T, P, ok_rows, wl = {}, {}, {}, {}
@@ -195,9 +198,11 @@ def table3(d):
             out.append(f"| {label} | {group} | no results | | | | {budget} |")
             return
         wrs = [win_rate(d, m, contest) for m in ms]
+        ns = [r["n"] for r in d["rows"] if r["method"] in ms and r["n"]]
+        nlabel = f"{int(statistics.median(ns))} × {n_contest} each" if ns else "n/a"
         out.append(f"| {label} ({len(ms)} run{'s' if len(ms) != 1 else ''}) | {group} | {spread3([speedup(d, m, contest) for m in ms])} | "
                    f"{spread3([w * 100 for w in wrs if w is not None], 0)}% | "
-                   f"{spread3([median_pct(d, m, contest) for m in ms], 1)} | 90 × {n_contest} each | {budget} |")
+                   f"{spread3([median_pct(d, m, contest) for m in ms], 1)} | {nlabel} | {budget} |")
 
     for m in ["torch_reference", BASE, "fla_triton", "flashinfer", "human_v0_naive", "human_v1_warp", "human_v2_tuned"]:
         if m in d["group"]:

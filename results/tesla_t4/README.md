@@ -2,7 +2,7 @@
 
 Search results for Batch 3 (autotuner + AI agent), 2026-12-01, code at commit `2ba8ed6` or later, openevolve 0.4.1,
 model `gemini-3.5-flash-lite`. Autotune and seed 1 (Maia) ran on **Kaggle, GPU T4 x2** (scripts use GPU 0); seed 2 (Cindy)
-ran on **Colab's T4**. Each run's `platform` field records which.
+and seed 3 (Malak) ran on **Colab's T4**. Each run's `platform` field records which.
 
 `combined_score` = geometric mean over the tuning workloads (B = 8, 16, 32) of the speedup over PyTorch
 (`torch_batched`); 0 if wrong. Same scorer for the agent and the autotuner (`gdn/scoring.py`). Each score is
@@ -20,7 +20,7 @@ are within noise. Final latencies (n = 90, all workloads) come from `scripts/run
 
 The best kernel of each real agent run is in `kernels/ai/<mode>_seed<N>.py`.
 
-Runs so far (Maia = seed 1, Cindy = seed 2; Malak = seed 3 still to run):
+All runs (Maia = seed 1, Cindy = seed 2, Malak = seed 3). Search-time scores; the final numbers come from `run_all.py`:
 
 | Search | Budget | Best score | Notes |
 |---|---|---|---|
@@ -28,5 +28,7 @@ Runs so far (Maia = seed 1, Cindy = seed 2; Malak = seed 3 still to run):
 | Autotune random, seeds 1 / 2 / 3 | 20 configs each | 5.307 / 5.147 / 5.307 | ~1.0 min each |
 | Agent `full` (from v0), seed 1 | 20 Gemini calls | 2.403 (seed 0.485) | 20/20 correct, 2.5 min |
 | Agent `full` (from v0), seed 2 | 20 Gemini calls | 1.582 (seed 0.439) | 15/17 correct (1 compile error, 1 wrong at B=3), 2.2 min |
+| Agent `full` (from v0), seed 3 | 20 Gemini calls | 1.600 (seed 0.477) | 16/19 correct (3 compile errors), 2.2 min |
 | Agent `seeded` (from v2 default), seed 1 | 20 Gemini calls | 5.157 (seed 4.905) | 19/20 correct, 2.3 min |
 | Agent `seeded` (from v2 default), seed 2 | 20 Gemini calls | 5.035 (seed 4.816) | 19/19 correct, 1.8 min |
+| Agent `seeded` (from v2 default), seed 3 | 20 Gemini calls | 5.042 (seed 4.535) | 18/18 correct, 1.8 min |

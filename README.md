@@ -22,7 +22,7 @@ n = 90 timed calls each, `results/tesla_t4/tables.md`), speedup over batched PyT
 | AI agent from the naive kernel (3 seeds × 20 Gemini calls) | 1.72× [1.69–2.53] (naive v0: 0.49×) | 23.0% |
 | FlashInfer | can't run on a T4 (its GDN decode needs SM90 / Hopper) | n/a |
 
-- The seeded agent's search-time gains (+3–11%) did not hold up when re-measured on all workloads. It beat the best non-ML
+- The seeded agent's search-time gains over its starting kernel (+5–11%) did not hold up when re-measured on all workloads. It beat the best non-ML
   method on 0–6% of workloads, so its search never pays for itself (break-even N* = never).
 - Every kernel (human, autotuned, AI) passed all correctness checks: 928 benchmark checks plus 726 on contest, unseen and
   edge-case workloads.
@@ -38,7 +38,7 @@ about 3–5%.
 | AI agent, *seeded* from human v2, 20 Gemini calls | 3 seeds | 5.042 [5.035–5.157] (seeds scored 4.535–4.905) |
 | AI agent, *full* (from naive v0), 20 Gemini calls | 3 seeds | 1.600 [1.582–2.403] (seeds scored 0.439–0.485) |
 
-Final latencies (n = 90 calls per method and workload, all 58 contest workloads + 4 unseen batch sizes) are in
+Final latencies (n = 90 calls per method and workload; all 54 contest workloads, i.e. 3 tuning + 51 held-out, plus 4 unseen batch sizes) are in
 `results/tesla_t4/tables.md` and the figures next to it.
 
 ## Reproduce the main table: one command

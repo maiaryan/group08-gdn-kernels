@@ -1,0 +1,93 @@
+{
+  "mode": "full",
+  "seed": 2,
+  "model": "gemini-3.5-flash-lite",
+  "iterations": 20,
+  "test_run": false,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "date": "2026-12-01 23:53",
+  "wall_s": 130.5,
+  "aborted": null,
+  "openevolve_exit_code": 0,
+  "llm_calls": 20,
+  "llm_failed_iterations": 0,
+  "n_candidates": 17,
+  "n_correct": 15,
+  "candidate_stages": {
+    "compile": 1,
+    "ok": 15,
+    "score": 1
+  },
+  "seed_score": 0.43911286044826675,
+  "best_score": 1.581988739293552,
+  "best_candidate": 7,
+  "improved_over_seed": true,
+  "best_result": {
+    "combined_score": 1.581988739293552,
+    "correct": true,
+    "stage": "ok",
+    "error": "",
+    "speedup_per_workload": {
+      "8": 1.7796327893378723,
+      "16": 1.5661005549973805,
+      "32": 1.4205617644294795
+    },
+    "latency_us": {
+      "8": 153.34399789571762,
+      "16": 235.52000522613525,
+      "32": 437.47200071811676
+    },
+    "baseline_us": {
+      "8": 272.89600670337677,
+      "16": 368.8480108976364,
+      "32": 621.4559972286224
+    },
+    "pct_peak": {
+      "8": 17.195977907092505,
+      "16": 22.392068117255537,
+      "32": 24.110205870743858
+    },
+    "wall_s": 0.85,
+    "wall_s_total": 3.12
+  },
+  "prompt_tokens": 233239,
+  "completion_tokens": 28128,
+  "tokens_source": "measured (Gemini API usage field, OpenEvolve run total)",
+  "progress_best_score": [
+    0.4391,
+    0.4391,
+    1.3728,
+    1.3728,
+    1.5665,
+    1.5665,
+    1.5665,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582,
+    1.582
+  ],
+  "iteration_errors": [
+    {
+      "iteration": 4,
+      "error": "None of the 1 SEARCH block(s) matched the parent program | tokens: 7278 (prompt: 6437, completion: 841)"
+    },
+    {
+      "iteration": 5,
+      "error": "Diff did not change the parent program | tokens: 11851 (prompt: 11149, completion: 702)"
+    },
+    {
+      "iteration": 7,
+      "error": "No valid diffs found in response | tokens: 11346 (prompt: 11327, completion: 19)"
+    }
+  ],
+  "kernel_path": "kernels/ai/full_seed2.py",
+  "candidates_log": "results/tesla_t4/agent/full_seed2_candidates.jsonl"
+}

@@ -1,0 +1,88 @@
+{
+  "mode": "seeded",
+  "seed": 3,
+  "model": "gemini-3.5-flash-lite",
+  "iterations": 20,
+  "test_run": false,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "date": "2026-12-02 00:08",
+  "wall_s": 108.9,
+  "aborted": null,
+  "openevolve_exit_code": 0,
+  "llm_calls": 20,
+  "llm_failed_iterations": 0,
+  "n_candidates": 18,
+  "n_correct": 18,
+  "candidate_stages": {
+    "ok": 18
+  },
+  "seed_score": 4.53490603581863,
+  "best_score": 5.041656481634333,
+  "best_candidate": 5,
+  "improved_over_seed": true,
+  "best_result": {
+    "combined_score": 5.041656481634333,
+    "correct": true,
+    "stage": "ok",
+    "error": "",
+    "speedup_per_workload": {
+      "8": 6.046443235063867,
+      "16": 5.123803888271741,
+      "32": 4.136445197165432
+    },
+    "latency_us": {
+      "8": 43.407998979091644,
+      "16": 80.25600016117096,
+      "32": 151.5040025115013
+    },
+    "baseline_us": {
+      "8": 262.4640017747879,
+      "16": 411.21600568294525,
+      "32": 626.6880035400391
+    },
+    "pct_peak": {
+      "8": 60.74686836566959,
+      "16": 65.71197155862663,
+      "32": 69.61888679607189
+    },
+    "wall_s": 0.85,
+    "wall_s_total": 2.99
+  },
+  "prompt_tokens": 292298,
+  "completion_tokens": 15917,
+  "tokens_source": "measured (Gemini API usage field, OpenEvolve run total)",
+  "progress_best_score": [
+    4.5349,
+    4.8609,
+    4.8609,
+    4.8609,
+    4.8609,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417,
+    5.0417
+  ],
+  "iteration_errors": [
+    {
+      "iteration": 13,
+      "error": "None of the 1 SEARCH block(s) matched the parent program | tokens: 18279 (prompt: 17855, completion: 424)"
+    },
+    {
+      "iteration": 20,
+      "error": "None of the 1 SEARCH block(s) matched the parent program | tokens: 17633 (prompt: 17175, completion: 458)"
+    }
+  ],
+  "kernel_path": "kernels/ai/seeded_seed3.py",
+  "candidates_log": "results/tesla_t4/agent/seeded_seed3_candidates.jsonl"
+}

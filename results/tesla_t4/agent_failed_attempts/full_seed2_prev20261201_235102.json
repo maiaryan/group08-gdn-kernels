@@ -1,0 +1,72 @@
+{
+  "mode": "full",
+  "seed": 2,
+  "model": "gemini-3.5-flash-lite",
+  "iterations": 20,
+  "test_run": false,
+  "gpu": "Tesla T4",
+  "platform": "colab",
+  "date": "2026-12-01 23:44",
+  "wall_s": 187.6,
+  "aborted": "3 LLM calls in a row failed: LLM generation failed: Error code: 400 - [{'error': {'code': 400, 'message': 'Invalid Auth key.', 'status': 'INVALID_ARGUMENT'}}]",
+  "openevolve_exit_code": 0,
+  "llm_calls": 0,
+  "llm_failed_iterations": 3,
+  "n_candidates": 0,
+  "n_correct": 0,
+  "candidate_stages": {},
+  "seed_score": 0.44210090475863556,
+  "best_score": 0.44210090475863556,
+  "best_candidate": 0,
+  "improved_over_seed": false,
+  "best_result": {
+    "combined_score": 0.44210090475863556,
+    "correct": true,
+    "stage": "ok",
+    "error": "",
+    "speedup_per_workload": {
+      "8": 0.8192567403141031,
+      "16": 0.544831767313102,
+      "32": 0.1935894856774153
+    },
+    "latency_us": {
+      "8": 303.1040132045746,
+      "16": 635.2640092372894,
+      "32": 3214.7198915481567
+    },
+    "baseline_us": {
+      "8": 248.32000583410263,
+      "16": 346.1120128631592,
+      "32": 622.3359704017639
+    },
+    "pct_peak": {
+      "8": 8.699653865091758,
+      "16": 8.30171381239086,
+      "32": 3.28101369818584
+    },
+    "wall_s": 0.98,
+    "wall_s_total": 2.94
+  },
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "tokens_source": "unknown",
+  "progress_best_score": [
+    0.4421
+  ],
+  "iteration_errors": [
+    {
+      "iteration": 1,
+      "error": "LLM generation failed: Error code: 400 - [{'error': {'code': 400, 'message': 'Invalid Auth key.', 'status': 'INVALID_ARGUMENT'}}]"
+    },
+    {
+      "iteration": 2,
+      "error": "LLM generation failed: Error code: 400 - [{'error': {'code': 400, 'message': 'Invalid Auth key.', 'status': 'INVALID_ARGUMENT'}}]"
+    },
+    {
+      "iteration": 3,
+      "error": "LLM generation failed: Error code: 400 - [{'error': {'code': 400, 'message': 'Invalid Auth key.', 'status': 'INVALID_ARGUMENT'}}]"
+    }
+  ],
+  "kernel_path": "kernels/ai/full_seed2.py",
+  "candidates_log": "results/tesla_t4/agent/full_seed2_candidates.jsonl"
+}
